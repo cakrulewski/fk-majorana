@@ -65,3 +65,36 @@ def W_couplings(supports):
         support = tuple(int(digit) - 1 for digit in label)
         couplings[supports.index(support)] = sign
     return couplings
+
+
+def normalize(couplings):
+    return couplings / couplings.norm()
+
+
+def train(terms, objective, seed, steps=500, lr=0.05, levels=None):
+    """Maximize the objective (i.e. the gap) starting from random couplings.
+    Returns the final unit-norm couplings and the non-normalized gap at every step.
+    Record energy levels if possible at each step, for later use.
+    """
+    torch.manual_seed(seed)
+    c = torch.randn(len(terms), dtype=torch.float64, requires_grad=True)
+    optimizer = torch.optim.Adam([c], lr=lr)
+    history = []
+    for step in range(steps):
+        H = hamiltonian(normalize(c), terms)
+        loss = -objective(H)       # optimizers minimize, so flip the sign
+        optimizer.zero_grad()      # clear the previous gradient
+        loss.backward()            # compute the new gradient
+        optimizer.step()           # update the couplings
+        history.append(spectral_gap(H).item())
+        if levels is not None:
+            levels.append(torch.linalg.eigvalsh(H.detach())) # keep track of other ev's, too
+    return normalize(c).detach(), history
+
+def soft_gap(H, beta=10.0):
+    """A smoothed version of the gap that is affected by all excited levels, not just the lowest."""
+    energies = torch.linalg.eigvalsh(H)
+    excitations = energies[1:] - energies[0]
+    return -torch.logsumexp(-beta * excitations, dim=0) / beta  # Boltzmann weights
+
+    
