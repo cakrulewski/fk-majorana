@@ -97,4 +97,27 @@ def soft_gap(H, beta=10.0):
     excitations = energies[1:] - energies[0]
     return -torch.logsumexp(-beta * excitations, dim=0) / beta  # Boltzmann weights
 
+# from fk_path
     
+def one_site(k):
+    """Return gamma_1 and gamma_2 on one site, each as a stack of k copies."""
+    g = majoranas(2 * k)
+    return g[:k], g[k:]
+
+
+def pairing(g1, g2):
+    """Return the sum over copies j of i * g1[j] g2[j]."""
+    return 1j * torch.einsum("jab,jbc->ac", g1, g2)
+
+
+def fk_interaction(g1, g2):
+    """Return W_1 + W_2."""
+    total = 0
+    for g in (g1, g2):
+        supports, terms = quartic_terms(g)
+        total = total + hamiltonian(W_couplings(supports), terms)
+    return total
+
+
+def ground_state(H):
+    return torch.linalg.eigh(H)[1][:, 0]
