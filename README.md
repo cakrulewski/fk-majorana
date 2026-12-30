@@ -12,14 +12,15 @@ and a starting point and let it search for the interactions and for the path bet
 
 ## Results
 
-- **Eight chains.** Starting from random couplings, training finds a gapped, symmetric path for 8 chains, and
-  none for fewer.
+- **Eight chains.** Starting from random couplings, training finds a gapped, symmetric path for 8 chains.
+  For fewer chains, no path of this kind exists: the decoupled end is always degenerate.
 - **The best interaction.** Training finds Fidkowski and Kitaev's interaction $W$, up to a change of
   basis. We prove that no quartic interaction of the same norm on eight Majoranas has a larger gap.
 - **A better path.** The learned path has an adiabatic time 2.6 times shorter than Fidkowski and
   Kitaev's, and 2.1 times shorter than a later path by Verresen, Moessner, and Pollmann. In a simulation
   of the Schrödinger equation, it reaches 99% fidelity 2.3 times faster than either, with the speed
-  adapted to each path.
+  adapted to each path. This is assuming the sum of squared coefficients in the Hamiltonian is fixed;
+  with other norms the improvement is smaller, between 1.2 and 2 times.
 - **Other symmetries.** For seven symmetry groups $E_{\ell,k}$ (as defined by Debray--Krulewski--Stehouwer),
   training finds the number of copies needed to open a gap. In all six cases that need interactions, the
   simplest interaction it finds has the same pattern of terms as $W$.

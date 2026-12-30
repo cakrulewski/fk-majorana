@@ -73,7 +73,7 @@ def normalize(couplings):
 
 def train(terms, objective, seed, steps=500, lr=0.05, levels=None):
     """Maximize the objective (i.e. the gap) starting from random couplings.
-    Returns the final unit-norm couplings and the non-normalized gap at every step.
+    Returns the final unit-norm couplings and the gap at every step.
     Record energy levels if possible at each step, for later use.
     """
     torch.manual_seed(seed)
