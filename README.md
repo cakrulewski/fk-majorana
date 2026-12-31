@@ -1,4 +1,4 @@
-# Fermionic Hamiltonians in One Dimension
+# Machine Learning for the Majorana Chain
 
 Can gradient descent rediscover the interacting classification of fermionic topological phases?
 
