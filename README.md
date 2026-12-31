@@ -2,6 +2,8 @@
 
 Can gradient descent rediscover the interacting classification of fermionic topological phases?
 
+**[See the interactive summary here](https://cakrulewski.github.io/majorana-learning/)**.
+
 A single copy of the Majorana chain with time-reversal symmetry cannot be deformed to a trivial chain without
 closing the energy gap or breaking the symmetry. Without interactions, the same is true for any
 number of copies. Fidkowski and Kitaev showed that interactions change this: a stack of *eight*
